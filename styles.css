@@ -1,37 +1,153 @@
 * {
-    font-family: 'Poppins', sans-serif;
+    font-family: "Roboto Mono", monospace;
+    font-optical-sizing: auto;
+    box-sizing: border-box;
 }
 
 :root {
-    --azul-profundo: #1B47A5;
-    --azul-medio: #5F7AB7;
-    --fondo-claro: #BCEADF;
-    --turquesa: #1DB9CE;
-    --coral: #C6365A;
+    --rojo-neon:     #FF1F1D;
+    --celeste-neon:  #00FFFF;
+    --blanco-sucio:  #FBF9F2;
+    --negro-noche:   #121212;
+    --naranja-claro: #FF9F00;
 }
 
 body {
-    background-color: #f8f9fa;
-    overflow-x: hidden;
+    background: var(--negro-noche);
+    color: var(--blanco-sucio);
+    margin: 0;
 }
 
-/* Header */
+/* ------------------ NAVBAR --------------------------------------*/
+
+.navbar {
+    background: rgba(18, 18, 18, 0.92) !important;
+    border-bottom: 1px solid rgba(255, 31, 29, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Línea neon animada en la base del navbar */
+.navbar::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--rojo-neon) 30%,
+        var(--celeste-neon) 50%,
+        var(--rojo-neon) 70%,
+        transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: neon-scan 4s linear infinite;
+}
+
+@keyframes neon-scan {
+    0%   { background-position: 200% center; }
+    100% { background-position: -200% center; }
+}
+
+/* Logo DP */
+.navbar-brand .navbar-item {
+    font-size: 1.3rem !important;
+    font-weight: 700 !important;
+    color: var(--blanco-sucio) !important;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px var(--celeste-neon), 0 0 25px rgba(0, 255, 255, 0.4);
+}
+
+.navbar-brand .navbar-item:first-letter {
+    color: var(--celeste-neon);
+}
+
+/* Hover del logo */
+.navbar-brand .navbar-item:hover {
+    background: transparent !important;
+}
+
+/* Links de navegación */
+.navbar-item {
+    color: rgba(251, 249, 242, 0.55) !important;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.5rem 0.75rem;
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+.navbar-item::after {
+    content: '';
+    position: absolute;
+    bottom: 6px;
+    left: 0.75rem;
+    right: 0.75rem;
+    height: 1px;
+    background: var(--celeste-neon);
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+}
+
+.navbar-item:hover {
+    color: var(--celeste-neon) !important;
+    background: transparent !important;
+}
+
+.navbar-item:hover::after {
+    transform: scaleX(1);
+}
+
+/* Burger (mobile) */
+.navbar-burger span {
+    background-color: var(--blanco-sucio) !important;
+}
+
+/* ------------------------------ HERO -----------------------------------*/
+
 .hero-header {
-    background: linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-medio) 100%);
-    min-height: 100vh;
+    background: var(--negro-noche) !important;
     position: relative;
     overflow: hidden;
 }
 
+/* Grid de ciudad de fondo */
 .hero-header::before {
     content: '';
     position: absolute;
-    width: 500px;
-    height: 500px;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 50%;
-    top: -250px;
-    right: -150px;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 25%,
+        black 75%,
+        transparent 100%
+    );
+    pointer-events: none;
+}
+
+/* Halo ambiental rojo */
+.hero-header::after {
+    content: '';
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(255, 31, 29, 0.1) 0%, transparent 65%);
+    pointer-events: none;
 }
 
 .hero-content {
@@ -39,533 +155,425 @@ body {
     z-index: 2;
 }
 
-.profile-image-container {
+/* Etiqueta pequeña encima del título */
+.hero-label {
+    font-size: 0.65rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--celeste-neon);
     display: flex;
-    justify-content: center;
     align-items: center;
-    animation: fadeInUp 1s ease-out;
-}
-
-.profile-image {
-    width: 420px;
-    height: 420px;
-    border-radius: 50%;
-    border: 6px solid var(--fondo-claro);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-    object-fit: cover;
-    transition: transform 0.3s ease;
-}
-
-.profile-image:hover {
-    transform: scale(1.05);
-}
-
-.hero-title {
-    font-size: 3.5rem;
-    font-weight: 700;
-    color: white;
+    gap: 10px;
     margin-bottom: 1rem;
-    animation: fadeInUp 0.8s ease-out;
 }
 
+.hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--celeste-neon);
+}
+
+/* Título principal */
+.hero-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--blanco-sucio);
+    letter-spacing: -1px;
+    margin-bottom: 1rem;
+}
+
+.hero-title span {
+    color: var(--rojo-neon);
+    text-shadow:
+        0 0 15px rgba(255, 31, 29, 0.7),
+        0 0 40px rgba(255, 31, 29, 0.3);
+    display: block;
+}
+
+/* Subtítulo / rol */
 .hero-subtitle {
-    font-size: 1.5rem;
-    font-weight: 400;
-    color: var(--fondo-claro);
-    margin-bottom: 2rem;
-    animation: fadeInUp 1s ease-out;
+    font-size: 0.8rem;
+    color: var(--naranja-claro);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    border-left: 2px solid var(--naranja-claro);
+    padding-left: 14px;
+    margin-bottom: 1.25rem;
 }
 
+/* Descripción */
 .hero-description {
-    font-size: 1.1rem;
-    color: rgba(255, 255, 255, 0.9);
-    line-height: 1.8;
-    max-width: 600px;
-    margin: 0 auto 2rem;
-    animation: fadeInUp 1.2s ease-out;
+    font-size: 0.78rem;
+    color: rgba(251, 249, 242, 0.55);
+    line-height: 1.9;
+    max-width: 420px;
+    margin-bottom: 2rem;
 }
 
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
+/* Botón CTA */
 .cta-button {
-    background-color: var(--coral);
-    color: white;
-    border: none;
-    padding: 15px 40px;
-    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 1px solid var(--rojo-neon);
+    color: var(--rojo-neon);
+    font-family: "Roboto Mono", monospace;
+    font-size: 0.72rem;
     font-weight: 600;
-    border-radius: 50px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 0.8rem 1.75rem;
     cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 5px 20px rgba(198, 54, 90, 0.4);
+    position: relative;
+    overflow: hidden;
+    transition: color 0.3s ease;
+    margin-bottom: 1.75rem;
+    z-index: 1;
+}
+
+.cta-button::before {
+    content: '//';
+    margin-right: 4px;
+    opacity: 0.6;
+}
+
+.cta-button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--rojo-neon);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: -1;
+}
+
+.cta-button:hover::after {
+    transform: translateX(0);
 }
 
 .cta-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 30px rgba(198, 54, 90, 0.6);
-    background-color: #a82d4a;
+    color: var(--negro-noche);
 }
 
+/* Redes sociales */
 .social-links {
-    margin-top: 2rem;
+    display: flex;
+    gap: 0.75rem;
 }
 
 .social-links a {
-    display: inline-block;
-    width: 50px;
-    height: 50px;
-    line-height: 50px;
-    text-align: center;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
-    color: white;
-    font-size: 1.3rem;
-    margin: 0 8px;
-    transition: all 0.3s ease;
-}
-
-.social-links a:hover {
-    background: var(--turquesa);
-    transform: translateY(-5px);
-}
-
-/* Secciones */
-.section-title {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: var(--azul-profundo);
-    margin-bottom: 3rem;
-    position: relative;
-    display: inline-block;
-}
-
-.section-title::after {
-    content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 0;
-    width: 60px;
-    height: 4px;
-    background: var(--coral);
-}
-
-/* Sobre Mi */
-.about-section {
-    background: white;
-    padding: 6rem 0;
-}
-
-.about-card {
-    background: linear-gradient(135deg, var(--azul-medio) 0%, var(--azul-profundo) 100%);
-    padding: 3rem;
-    border-radius: 20px;
-    color: white;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-}
-
-/* Skills */
-.skills-section {
-    background: var(--fondo-claro);
-    padding: 6rem 0;
-}
-
-.skill-card {
-    background: white;
-    padding: 2rem;
-    border-radius: 15px;
-    text-align: center;
-    transition: all 0.3s ease;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-    height: 100%;
-}
-
-.skill-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
-}
-
-.skill-icon {
-    font-size: 3rem;
-    color: var(--turquesa);
-    margin-bottom: 1rem;
-}
-
-.skill-name {
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: var(--azul-profundo);
-    margin-bottom: 0.5rem;
-}
-
-.skill-level {
-    font-size: 0.9rem;
-    color: var(--azul-medio);
-}
-
-/* Proyectos */
-.projects-section {
-    background: white;
-    padding: 6rem 0;
-}
-
-.project-card {
-    background: white;
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-    height: 100%;
-    border: 2px solid transparent;
-}
-
-.project-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
-    border-color: var(--turquesa);
-}
-
-.project-header {
-    background: linear-gradient(135deg, var(--azul-medio) 0%, var(--azul-profundo) 100%);
-    padding: 2rem;
-    color: white;
-}
-
-.project-icon {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-}
-
-.project-title {
-    font-size: 1.3rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-}
-
-.project-body {
-    padding: 2rem;
-}
-
-.project-tech {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 1rem;
-}
-
-.tech-tag {
-    background: var(--fondo-claro);
-    color: var(--azul-profundo);
-    padding: 5px 15px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 500;
-}
-
-/* Experiencia */
-.experience-section {
-    background: var(--fondo-claro);
-    padding: 6rem 0;
-}
-
-.timeline {
-    position: relative;
-    padding-left: 2rem;
-}
-
-.timeline::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 3px;
-    background: var(--turquesa);
-}
-
-.timeline-item {
-    position: relative;
-    margin-bottom: 3rem;
-    padding-left: 2rem;
-}
-
-.timeline-item::before {
-    content: '';
-    position: absolute;
-    left: -2.5rem;
-    top: 5px;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: var(--coral);
-    border: 3px solid white;
-    box-shadow: 0 0 0 3px var(--turquesa);
-}
-
-.timeline-card {
-    background: white;
-    padding: 2rem;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-}
-
-.timeline-date {
-    color: var(--coral);
-    font-weight: 600;
-    font-size: 1.1rem;
-    margin-bottom: 0.5rem;
-}
-
-.timeline-title {
-    color: var(--azul-profundo);
-    font-size: 1.3rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-}
-
-.timeline-subtitle {
-    color: var(--azul-medio);
-    font-weight: 500;
-    margin-bottom: 1rem;
-}
-
-/* Contacto */
-.contact-section {
-    background: white;
-    padding: 6rem 0;
-}
-
-.contact-form {
-    background: linear-gradient(135deg, var(--azul-medio) 0%, var(--azul-profundo) 100%);
-    padding: 3rem;
-    border-radius: 20px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-}
-
-.contact-form .input,
-.contact-form .textarea {
-    background: rgba(255, 255, 255, 0.95);
-    border: none;
-    border-radius: 10px;
-    padding: 1rem;
-    font-size: 1rem;
-}
-
-.contact-form .input:focus,
-.contact-form .textarea:focus {
-    border-color: var(--turquesa);
-    box-shadow: 0 0 0 3px rgba(29, 185, 206, 0.3);
-}
-
-.contact-info {
-    background: var(--fondo-claro);
-    padding: 3rem;
-    border-radius: 20px;
-    height: 100%;
-}
-
-.contact-item {
-    display: flex;
-    align-items: center;
-    margin-bottom: 2rem;
-}
-
-.contact-icon {
-    width: 50px;
-    height: 50px;
-    background: var(--turquesa);
-    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(251, 249, 242, 0.18);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
-    font-size: 1.3rem;
-    margin-right: 1.5rem;
+    color: rgba(251, 249, 242, 0.45);
+    font-size: 1rem;
+    text-decoration: none;
+    transition: border-color 0.25s, color 0.25s, box-shadow 0.25s;
 }
 
-/* Footer */
-footer {
-    background: var(--azul-profundo);
-    color: white;
-    padding: 2rem 0;
-    text-align: center;
+.social-links a:hover {
+    border-color: var(--celeste-neon);
+    color: var(--celeste-neon);
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
 }
 
-/* Animaciones de scroll */
-.fade-in {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.6s ease-out;
+/* Contenedor de foto de perfil */
+.profile-image-container {
+    position: relative;
+    display: inline-block;
 }
 
-.fade-in.visible {
-    opacity: 1;
-    transform: translateY(0);
+/* Marco con esquinas estilo cyberpunk */
+.profile-image-container::before,
+.profile-image-container::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    z-index: 3;
 }
 
-/* Navegación */
-.navbar {
-    background: white !important;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    position: fixed;
-    top: 0;
+.profile-image-container::before {
+    top: -4px;
+    left: -4px;
+    border-top: 2px solid var(--rojo-neon);
+    border-left: 2px solid var(--rojo-neon);
+}
+
+.profile-image-container::after {
+    bottom: -4px;
+    right: -4px;
+    border-bottom: 2px solid var(--celeste-neon);
+    border-right: 2px solid var(--celeste-neon);
+}
+
+/* Borde sutil alrededor de la foto */
+.profile-image-container > .corner-br::before {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: -4px;
+    width: 24px;
+    height: 24px;
+    border-bottom: 2px solid var(--naranja-claro);
+    border-left: 2px solid var(--naranja-claro);
+    z-index: 3;
+}
+
+.profile-image {
+    display: block;
+    max-width: 340px;
     width: 100%;
-    z-index: 1000;
+    border: 1px solid rgba(255, 31, 29, 0.25);
+    filter: contrast(1.05) saturate(0.9);
+    position: relative;
+    z-index: 2;
+}
+
+/* Tag decorativo bajo la imagen */
+.profile-tag {
+    position: absolute;
+    bottom: -14px;
+    right: -14px;
+    background: var(--negro-noche);
+    border: 1px solid var(--naranja-claro);
+    color: var(--naranja-claro);
+    font-size: 0.58rem;
+    letter-spacing: 3px;
+    padding: 5px 10px;
+    text-transform: uppercase;
+    z-index: 4;
+}
+
+/* ------------------ SECCIONES ------------------------*/
+
+/* ------------------ ABOUT ME */
+.about-section {
+    position: relative;
+    padding: 5rem 2rem;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Configuración del Background */
+    background: linear-gradient(rgba(18, 18, 18, 0.75), rgba(18, 18, 18, 0.85)), url('img/fondoNeonUtopico1.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Efecto parallax sutil */
+    overflow: hidden;
+}
+
+/* Contenedor Principal (Flexbox) */
+.about-container {
+    max-width: 1100px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    padding: 2.5rem;
+    
+    /* Efecto de tarjeta Cyberpunk transparente */
+    background: rgba(18, 18, 18, 0.8); 
+    backdrop-filter: blur(8px); /* Difumina ligeramente la imagen de fondo */
+    border: 1px solid var(--celeste-neon);
+    animation: neon-flicker-celeste 6s infinite alternate;
+}
+
+/* Bloque de Texto */
+.about-text {
+    flex: 1; /* Toma el espacio disponible */
+    color: var(--blanco-sucio);
+}
+
+.about-title {
+    color: var(--rojo-neon);
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+
+.about-text p {
+    font-size: 0.85rem; 
+    line-height: 1.8; 
+    margin-bottom: 2rem;
+    text-shadow: 0 0 1px rgba(251, 249, 242, 0.5);
+}
+
+.about-text p:last-child {
+    margin-bottom: 0; /* Elimina el margen del último párrafo */
+}
+
+/* Bloque del GIF */
+.about-media {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-gif {
+    width: 100%;
+    max-width: 400px; /* Evita que se deforme en pantallas gigantes */
+    height: auto;
+    border: 1px solid var(--rojo-neon);
+    animation: neon-flicker-rojo 4s infinite alternate;
+}
+
+
+
+/* ==========================================================
+   RESPONSIVE DESIGN (Media Queries)
+   ========================================================== */
+@media (max-width: 768px) {
+    .about-container {
+        flex-direction: column; /* De filas a columnas en móviles */
+        padding: 1.5rem;
+        gap: 2rem;
+    }
+
+    .about-text {
+        order: 1; /* Asegura que el texto se lea primero */
+    }
+
+    .about-media {
+        order: 2; /* El GIF pasa abajo en móviles */
+        width: 100%;
+    }
+
+    .about-gif {
+        max-width: 100%; /* El GIF se adapta al ancho de la pantalla móvil */
+    }
+    
+    .about-section {
+        padding: 3rem 1rem;
+    }
+}
+
+
+/* ==========================================================
+   ANIMACIONES
+   ========================================================== */
+
+/* Animación para el Neón Celeste (Contenedor) */
+@keyframes neon-flicker-celeste {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        border-color: var(--celeste-neon);
+        box-shadow: 0 0 15px rgba(0, 255, 255, 0.4), inset 0 0 5px rgba(0, 255, 255, 0.2);
+    }
+    20%, 24%, 55% {
+        border-color: rgba(0, 255, 255, 0.2);
+        box-shadow: 0 0 4px rgba(0, 255, 255, 0.1);
+    }
+}
+
+/* Animación para el Neón Rojo (GIF) */
+@keyframes neon-flicker-rojo {
+    0%, 29%, 31%, 64%, 66%, 68%, 100% {
+        border-color: var(--rojo-neon);
+        box-shadow: 0 0 15px rgba(255, 31, 29, 0.5), inset 0 0 5px rgba(255, 31, 29, 0.2);
+    }
+    30%, 65%, 67% {
+        border-color: rgba(255, 31, 29, 0.1);
+        box-shadow: 0 0 2px rgba(255, 31, 29, 0.05);
+    }
+}
+
+
+/* ==========================================================
+   SOPORTE NAVBAR CYBERPUNK GENERAL
+   ========================================================== */
+.navbar {
+    background: rgba(18, 18, 18, 0.9) !important;
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(0, 255, 255, 0.1);
     transition: all 0.3s ease;
 }
 
+/* Estado cuando el usuario hace scroll */
 .navbar.scrolled {
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    background: var(--negro-noche) !important;
+    border-bottom: 1px solid var(--celeste-neon);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
 }
 
-.navbar-item {
-    color: var(--azul-profundo);
-    font-weight: 500;
-    transition: all 0.3s ease;
+/* El logotipo principal (DP) */
+.navbar-brand .navbar-item {
+    color: var(--celeste-neon) !important;
+    font-weight: bold;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
 }
 
-.navbar-item:hover {
-    color: var(--turquesa);
-    background: transparent !important;
-}
-
+/* Líneas internas del botón Burger de Bulma */
 .navbar-burger {
-    color: var(--azul-profundo);
+    color: var(--celeste-neon) !important;
 }
 
-
-/* ===============================
-   RESPONSIVE - TABLET Y MÓVIL
-   =============================== */
-@media (max-width: 768px) {
-    body {
-        font-size: 15px;
-    }
-
-    section {
-        padding-left: 1rem;
-        padding-right: 1rem;
-    }
-}
-
-@media (max-width: 768px) {
-    .hero-header {
-        min-height: auto;
-        padding: 6rem 1rem 4rem;
-        text-align: center;
-    }
-
-    .hero-title {
-        font-size: 2.5rem;
-    }
-
-    .hero-subtitle {
-        font-size: 1.2rem;
-    }
-
-    .hero-description {
-        font-size: 1rem;
-    }
-
-    .profile-image {
-        width: 260px;
-        height: 260px;
-        margin-bottom: 2rem;
-    }
-}
-
-@media (max-width: 768px) {
-    .about-section,
-    .skills-section,
-    .projects-section,
-    .experience-section,
-    .contact-section {
-        padding: 4rem 0;
-    }
-
-    .section-title {
-        font-size: 2rem;
-    }
-}
-
-@media (max-width: 768px) {
-    .skill-card,
-    .project-card {
-        margin-bottom: 1.5rem;
-    }
-
-    .project-header,
-    .project-body {
-        padding: 1.5rem;
-    }
-
-    .project-title {
-        font-size: 1.1rem;
-    }
-}
-
-@media (max-width: 480px) {
-    .project-tech {
-        justify-content: center;
-    }
-}
-
-@media (max-width: 768px) {
-    .timeline {
-        padding-left: 1rem;
-    }
-
-    .timeline::before {
-        left: 5px;
-    }
-
-    .timeline-item {
-        padding-left: 1.5rem;
-    }
-
-    .timeline-item::before {
-        left: -1.1rem;
-    }
-
-    .timeline-card {
-        padding: 1.5rem;
-    }
-}
-
-@media (max-width: 768px) {
-    .contact-form,
-    .contact-info {
-        padding: 2rem;
-        margin-bottom: 2rem;
-    }
-
-    .contact-item {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .contact-icon {
-        margin-right: 0;
-        margin-bottom: 1rem;
-    }
-}
-
-@media (max-width: 768px) {
+/* ==========================================================
+   RESPONSIVE DESIGN: ARREGLO DEL MENÚ DESPLEGABLE MÓVIL
+   ========================================================== */
+@media screen and (max-width: 1023px) {
+    
+    /* 1. Sobrescribimos el fondo blanco que Bulma mete a la fuerza */
     .navbar-menu {
-        background: white;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        background: rgba(18, 18, 18, 0.95) !important;
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--celeste-neon);
+        border-top: none;
+        box-shadow: 0 10px 25px rgba(0, 255, 255, 0.15);
+        padding: 0.5rem 0 !important;
+        margin: auto;
+        border-radius: 0 0 4px 4px;
     }
 
-    .navbar-item {
-        padding: 1rem;
-        text-align: center;
+    /* 2. Estilizamos las opciones de navegación individuales en móvil */
+    .navbar-menu .navbar-item {
+        color: var(--blanco-sucio) !important;
+        background: transparent !important;
+        font-size: 0.75rem;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 0.75rem 1rem;
+        border-left: 0px solid var(--rojo-neon);
+        transition: all 0.3s ease;
+    }
+
+    /* 3. Efecto Hover en móvil: Enciende una barra lateral roja de datos */
+    .navbar-menu .navbar-item:hover {
+        color: var(--rojo-neon) !important;
+        background: rgba(255, 31, 29, 0.05) !important;
+        border-left: 4px solid var(--rojo-neon);
+        padding-left: calc(1.5rem - 4px); /* Evita que el texto salte al añadir el borde */
+    }
+
+    /* 4. Estilo cuando una opción está activa o seleccionada */
+    .navbar-menu .navbar-item.is-active {
+        color: var(--celeste-neon) !important;
+        font-weight: bold;
+    }
+}
+
+/* ==========================================================
+   ESTILOS NAVBAR PARA PANTALLAS GRANDES (Escritorio)
+   ========================================================== */
+@media screen and (min-width: 1024px) {
+    .navbar-end .navbar-item {
+        color: var(--blanco-sucio) !important;
+        transition: color 0.3s ease;
+    }
+
+    .navbar-end .navbar-item:hover {
+        color: var(--celeste-neon) !important;
+        background: transparent !important;
     }
 }

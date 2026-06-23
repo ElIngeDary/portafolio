@@ -1,0 +1,817 @@
+* {
+    font-family: "Roboto Mono", monospace;
+    font-optical-sizing: auto;
+    box-sizing: border-box;
+}
+
+:root {
+    --rojo-neon:     #FF1F1D;
+    --celeste-neon:  #00FFFF;
+    --blanco-sucio:  #FBF9F2;
+    --negro-noche:   #121212;
+    --naranja-claro: #FF9F00;
+}
+
+body {
+    background: var(--negro-noche);
+    color: var(--blanco-sucio);
+    margin: 0;
+}
+
+/* ==========================================================
+   Skills
+   ========================================================== */
+
+
+/* Grid de ciudad de fondo */
+.skills-section {
+    background: var(--negro-noche) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.skills-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 25%,
+        black 75%,
+        transparent 100%
+    );
+    pointer-events: none;
+}
+
+/* Halo ambiental rojo */
+.skills-section::after {
+    content: '';
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(255, 31, 29, 0.1) 0%, transparent 65%);
+    pointer-events: none;
+}
+
+
+
+/* Sección General de Habilidades */
+.skills-section {
+    padding: 6rem 2rem;
+    background: var(--negro-noche);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Contenedor HUD Principal (Pantalla Futurística) */
+.skills-hud-container {
+    max-width: 1200px;
+    width: 100%;
+    background: rgba(18, 18, 18, 0.75);
+    backdrop-filter: blur(12px);
+    border: 2px solid var(--celeste-neon);
+    padding: 3rem;
+    position: relative;
+    animation: neon-flicker-celeste 6s infinite alternate;
+}
+
+/* Título de la sección */
+.skills-main-title {
+    color: var(--rojo-neon);
+    font-size: 1.3rem;
+    margin-bottom: 3rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 0 0 8px rgba(255, 31, 29, 0.4);
+}
+
+/* Grid para simular ramificaciones de árbol */
+.skills-tree-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 3rem;
+}
+
+/* Tarjetas de Nodos (Sub-pantallas traslúcidas de Habilidades) */
+.skill-node-card {
+    background: linear-gradient(135deg, rgba(251, 249, 242, 0.05) 0%, rgba(18, 18, 18, 0.6) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    padding: 2rem;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    overflow: hidden;
+}
+
+/* Efecto Hover: El cristal se "sobrecarga" de energía celeste */
+.skill-node-card:hover {
+    border-color: var(--celeste-neon);
+    /* El fondo se vuelve ligeramente más brillante y reflectivo */
+    background: linear-gradient(135deg, rgba(0, 255, 255, 0.08) 0%, rgba(18, 18, 18, 0.7) 100%);
+    
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.25), 
+                inset 0 0 10px rgba(0, 255, 255, 0.15);
+    
+    transform: translateY(-2px); 
+}
+
+/* Cabeceras de los nodos */
+.node-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0.5rem;
+}
+
+.node-icon {
+    font-size: 1.4rem;
+}
+
+.node-header h3 {
+    color: var(--blanco-sucio);
+    font-size: 1.15rem;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.node-subtitle {
+    color: rgba(251, 249, 242, 0.6);
+    font-size: 0.80rem;
+    margin-bottom: 2.5rem;
+}
+
+/* Contenedores de ítems individuales */
+.skills-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.skill-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    color: var(--blanco-sucio);
+    font-size: 0.80rem;
+    letter-spacing: 1px;
+}
+
+.skill-pct {
+    color: var(--naranja-claro);
+    font-weight: bold;
+}
+
+/* ==========================================================
+   DISEÑO FUTURISTA DE LA BARRA SEGMENTADA 
+   ========================================================== */
+.cyber-progress-bar {
+    width: 100%;
+    height: 18px;
+    background: rgba(18, 18, 18, 0.8);
+    border: 1px solid rgba(255, 159, 0, 0.3); /* Contorno tenue naranja */
+    border-radius: 3px;
+    position: relative;
+    padding: 2px; /* Espacio interno para que respire la carga */
+    overflow: hidden;
+}
+
+/* El relleno segmentado usando gradientes repetitivos */
+.cyber-progress-bar::before {
+    content: '';
+    display: block;
+    height: 100%;
+    /* El ancho es controlado por la variable personalizada del HTML */
+    width: var(--porcentaje, 0%); 
+    
+    /* Efecto de bloques/rejilla de carga como en Captura de pantalla 2026-06-17 143857.png */
+    background-image: repeating-linear-gradient(
+        90deg,
+        var(--naranja-claro),
+        var(--naranja-claro) 6px,    /* Ancho del bloque de color */
+        transparent 6px,
+        transparent 9px             /* Espacio negro de separación */
+    );
+    background-size: 100% 100%;
+    filter: drop-shadow(0 0 4px var(--naranja-claro));
+    transition: width 1.5s cubic-bezier(0.1, 0.8, 0.25, 1);
+}
+
+/* Decoración estética en las esquinas del HUD principal para acentuar el Cyberpunk */
+.skills-hud-container::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    width: 20px;
+    height: 20px;
+    border-top: 4px solid var(--rojo-neon);
+    border-left: 4px solid var(--rojo-neon);
+}
+
+.skills-hud-container::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 20px;
+    height: 20px;
+    border-bottom: 4px solid var(--rojo-neon);
+    border-right: 4px solid var(--rojo-neon);
+}
+
+/* ==========================================================
+   RESPONSIVE DESIGN (Media Queries) - SKILLS SECTION
+   ========================================================== */
+@media (max-width: 768px) {
+    .skills-section {
+        padding: 3rem 1rem;
+    }
+
+    .skills-hud-container {
+        padding: 1.5rem;
+    }
+    
+    .skills-tree-grid {
+        grid-template-columns: 1fr; 
+        gap: 2rem;
+    }
+
+    .skills-main-title {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        letter-spacing: 2px;
+    }
+
+    .skill-node-card {
+        padding: 1.5rem;
+        width: 100%;
+    }
+}
+
+/* Animación para el Neón Celeste (Contenedor) */
+@keyframes neon-flicker-celeste {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        border-color: var(--celeste-neon);
+        box-shadow: 0 0 15px rgba(0, 255, 255, 0.4), inset 0 0 5px rgba(0, 255, 255, 0.2);
+    }
+    20%, 24%, 55% {
+        border-color: rgba(0, 255, 255, 0.2);
+        box-shadow: 0 0 4px rgba(0, 255, 255, 0.1);
+    }
+}
+
+/* Animación para el Neón Rojo (GIF) */
+@keyframes neon-flicker-rojo {
+    0%, 29%, 31%, 64%, 66%, 68%, 100% {
+        border-color: var(--rojo-neon);
+        box-shadow: 0 0 15px rgba(255, 31, 29, 0.5), inset 0 0 5px rgba(255, 31, 29, 0.2);
+    }
+    30%, 65%, 67% {
+        border-color: rgba(255, 31, 29, 0.1);
+        box-shadow: 0 0 2px rgba(255, 31, 29, 0.05);
+    }
+}
+
+
+
+
+/* ==========================================================
+   Projects
+   ========================================================== */
+
+
+.projects-section {
+    position: relative;
+    padding: 5rem 2rem;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Imagen de fondo del callejón de Tokyo */
+    background: linear-gradient(rgba(18, 18, 18, 0.8), rgba(18, 18, 18, 0.85)), url('img/FondoNeonUtopico2.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* Pantalla HUD contenedora principal (Similar a Skills y About Me) */
+.projects-hud-container {
+    max-width: 1200px;
+    width: 100%;
+    background: rgba(18, 18, 18, 0.75);
+    backdrop-filter: blur(8px);
+    border: 2px solid var(--celeste-neon);
+    padding: 3rem;
+    position: relative;
+    animation: neon-flicker-celeste 6s infinite alternate;
+}
+
+/* Título de la Sección estilo Log de Terminal */
+.projects-main-title {
+    color: var(--rojo-neon);
+    font-size: 1.3rem;
+    margin-bottom: 3rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 0 0 8px rgba(255, 31, 29, 0.4);
+}
+
+/* Grid para organizar las tarjetas de Proyectos */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+/* Tarjetas de Proyectos con Efecto de Vidrio (Glassmorphism) */
+.project-card {
+    background: linear-gradient(135deg, rgba(251, 249, 242, 0.04) 0%, rgba(18, 18, 18, 0.6) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 255, 255, 0.15);
+    padding: 2rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.project-card:hover {
+    border-color: var(--celeste-neon);
+    background: linear-gradient(135deg, rgba(0, 255, 255, 0.06) 0%, rgba(18, 18, 18, 0.7) 100%);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2), inset 0 0 10px rgba(0, 255, 255, 0.1);
+    transform: translateY(-4px);
+}
+
+/* Cabecera del Proyecto */
+.project-header {
+    margin-bottom: 1rem;
+}
+
+.project-status {
+    font-size: 0.75rem;
+    color: var(--naranja-claro);
+    font-weight: bold;
+    display: block;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.project-header h3 {
+    color: var(--blanco-sucio);
+    font-size: 1.15rem;
+    margin: 0;
+    line-height: 1.4;
+    letter-spacing: 1px;
+}
+
+/* Descripción del Proyecto */
+.project-description {
+    color: rgba(251, 249, 242, 0.8);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    flex-grow: 1; /* Hace que el texto use el espacio para empujar las tecnologías abajo */
+}
+
+/* Bloque de Chips Tecnológicos */
+.project-tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.project-tech-stack span {
+    background: rgba(255, 31, 29, 0.1);
+    border: 1px solid rgba(255, 31, 29, 0.3);
+    color: var(--rojo-neon);
+    padding: 4px 10px;
+    font-size: 0.70rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Adornos angulares en las esquinas del HUD */
+.projects-hud-container::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    width: 20px;
+    height: 20px;
+    border-top: 4px solid var(--rojo-neon);
+    border-left: 4px solid var(--rojo-neon);
+}
+
+.projects-hud-container::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 20px;
+    height: 20px;
+    border-bottom: 4px solid var(--rojo-neon);
+    border-right: 4px solid var(--rojo-neon);
+}
+
+/* ==========================================================
+   RESPONSIVE DESIGN (Media Queries) - PASO A PASO UNIFICADO
+   ========================================================== */
+@media (max-width: 768px) {
+    .projects-section {
+        padding: 3rem 1rem;
+    }
+
+    .projects-hud-container {
+        padding: 1.5rem;
+    }
+    
+    .projects-grid {
+        grid-template-columns: 1fr; /* Una columna igual que en Skills y About */
+        gap: 1.5rem;
+    }
+
+    .projects-main-title {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        letter-spacing: 2px;
+    }
+
+    .project-card {
+        padding: 1.5rem;
+    }
+}
+
+
+/* ==========================================================
+   Contact Me
+   ========================================================== */
+
+.contact-section {
+    background: var(--negro-noche) !important;
+    position: relative;
+    overflow: hidden;
+    padding: 5rem 2rem;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+/* Grid de ciudad de fondo */
+.contact-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 25%,
+        black 75%,
+        transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 25%, black 75%, transparent 100%);
+    pointer-events: none;
+}
+
+/* Halo ambiental rojo */
+.contact-section::after {
+    content: '';
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(255, 31, 29, 0.12) 0%, transparent 65%);
+    pointer-events: none;
+}
+
+/* Contenedor HUD General */
+.contact-hud-container {
+    max-width: 1200px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+/* Título de la sección estilo terminal */
+.contact-main-title {
+    color: var(--rojo-neon);
+    font-size: 1.8rem;
+    margin-bottom: 3rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 0 0 8px rgba(255, 31, 29, 0.4);
+}
+
+/* ==========================================================
+   COLUMNA IZQUIERDA: MARCO DE IMAGEN
+   ========================================================== */
+.contact-media-frame {
+    position: relative;
+    border: 1px solid var(--rojo-neon);
+    box-shadow: 0 0 20px rgba(255, 31, 29, 0.15);
+    padding: 6px;
+    background: rgba(18, 18, 18, 0.6);
+    animation: neon-flicker-rojo 5s infinite alternate;
+}
+
+.contact-image {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    filter: saturate(1.1) contrast(1.1) brightness(0.85);
+    display: block;
+}
+
+.frame-glitch-text {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: var(--rojo-neon);
+    color: #000000;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 2px 8px;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================
+   COLUMNA DERECHA: COMPONENTES DEL FORMULARIO (Glassmorphism)
+   ========================================================== */
+.contact-panels-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.contact-form-card {
+    background: linear-gradient(135deg, rgba(251, 249, 242, 0.03) 0%, rgba(18, 18, 18, 0.5) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 255, 255, 0.15);
+    padding: 2rem;
+}
+
+/* Inputs de Terminal */
+.cyber-label {
+    color: var(--blanco-sucio) !important;
+    font-size: 0.85rem !important;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem !important;
+    display: block;
+}
+
+.cyber-input, .cyber-textarea {
+    width: 100%;
+    background: rgba(18, 18, 18, 0.8) !important;
+    border: 1px solid rgba(251, 249, 242, 0.15) !important;
+    border-radius: 0px !important; /* Cuadrado estricto futurista */
+    color: var(--blanco-sucio) !important;
+    font-family: "Roboto Mono", monospace !important;
+    font-size: 0.9rem !important;
+    padding: 0.75rem 1rem !important;
+    transition: all 0.3s ease;
+}
+
+.cyber-input:focus, .cyber-textarea:focus {
+    outline: none;
+    border-color: var(--celeste-neon) !important;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3) !important;
+}
+
+/* Sobrescritura de botón extendido para mantener alineación con tu CTA-Button anterior */
+.is-fullwidth-btn {
+    width: 100%;
+    justify-content: center;
+}
+
+/* Tarjeta de Información de Contacto Inferior */
+.contact-info-glass-card {
+    background: linear-gradient(135deg, rgba(251, 249, 242, 0.02) 0%, rgba(18, 18, 18, 0.6) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 31, 29, 0.15);
+    padding: 1.5rem 2rem;
+}
+
+.info-card-title {
+    color: var(--naranja-claro);
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    margin-bottom: 1.25rem;
+    font-weight: bold;
+}
+
+/* Grid interno para los ítems de datos */
+.contact-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+}
+
+.contact-item-hud {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.hud-icon {
+    color: var(--rojo-neon);
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.contact-item-hud h4 {
+    font-weight: 600;
+    color: var(--blanco-sucio);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+
+.contact-item-hud p, .contact-item-hud a {
+    color: rgba(251, 249, 242, 0.6);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-item-hud a:hover {
+    color: var(--celeste-neon);
+}
+
+/* ==========================================================
+   RESPONSIVE DESIGN (Media Queries) - PASO A PASO UNIFICADO
+   ========================================================== */
+@media (max-width: 768px) {
+    .contact-section {
+        padding: 3rem 1rem;
+    }
+
+    .contact-hud-container {
+        padding: 0;
+    }
+
+    .custom-contact-grid {
+        display: flex;
+        flex-direction: column; /* Apilado vertical igual a las secciones previas */
+        gap: 2rem;
+    }
+
+    .contact-main-title {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        letter-spacing: 1px;
+    }
+
+    .contact-image {
+        height: 300px; /* Reduce la altura en smartphones para que no tape todo */
+    }
+
+    .contact-form-card, .contact-info-glass-card {
+        padding: 1.5rem;
+    }
+
+    .contact-info-grid {
+        grid-template-columns: 1fr; /* Los datos pasan a 1 sola columna en pantallas móviles */
+        gap: 1rem;
+    }
+}
+
+
+/* ==========================================================
+   CYBERPUNK FOOTER (TOKYO NIGHT TERMINAL)
+   ========================================================== */
+.cyber-footer {
+    background: #09090b !important; /* Un tono negro puro de fondo de consola */
+    position: relative;
+    padding: 3rem 2rem;
+    border-top: 1px dashed rgba(0, 255, 255, 0.2); /* Divisor superior estilo circuito */
+    overflow: hidden;
+}
+
+/* Efecto de rejilla de fondo en el footer para continuidad */
+.cyber-footer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(0, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 100% 4px;
+    pointer-events: none;
+}
+
+.footer-hud-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* Alineador central vertical de elementos */
+.footer-content-wrapper {
+    display: block;
+    text-align: center;
+}
+
+/* Zona del Logo / GIF */
+.footer-badge-zone {
+    margin-bottom: 1.2rem;
+}
+
+/* Forzado de tamaño pequeño para mantener la elegancia */
+.footer-neon-gif {
+    height: 120px; /* Altura óptima discreta tipo insignia */
+    width: auto;
+    filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.4));
+    object-fit: contain;
+}
+
+/* Tipografía de Terminal */
+.footer-terminal-logs {
+    font-family: "Roboto Mono", monospace;
+}
+
+.footer-signature {
+    font-size: 1.05rem;
+    color: var(--blanco-sucio);
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.cyber-bracket {
+    color: var(--rojo-neon);
+    font-weight: bold;
+}
+
+.footer-name {
+    color: var(--turquesa) !important; /* Mantiene tu variable original de color */
+    font-weight: 700;
+}
+
+.footer-role {
+    color: rgba(251, 249, 242, 0.5);
+    font-size: 0.85rem;
+    margin-left: 5px;
+}
+
+.footer-copyright {
+    color: rgba(251, 249, 242, 0.4);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ==========================================================
+   RESPONSIVE DESIGN (Media Queries) - PASO A PASO UNIFICADO
+   ========================================================== */
+@media (max-width: 768px) {
+    .cyber-footer {
+        padding: 2.5rem 1rem; /* Margen adaptado a móviles */
+    }
+
+    .footer-neon-gif {
+        height: 100px; /* Un poco más pequeño en pantallas móviles */
+    }
+
+    .footer-signature {
+        font-size: 0.9rem; /* Reducción fluida de texto */
+        line-height: 1.4;
+    }
+
+    .footer-role {
+        display: block; /* En móviles el rol pasa a la línea inferior para que no se corte */
+        margin-left: 0;
+        margin-top: 4px;
+    }
+
+    .footer-copyright {
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+    }
+}

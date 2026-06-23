@@ -7,17 +7,18 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
-   
+    <link rel="stylesheet" href="styles-v2.css">
 </head>
 <body>
+
     <!-- Navbar -->
     <nav class="navbar" role="navigation" aria-label="main navigation">
         <div class="container">
             <div class="navbar-brand">
-                <a class="navbar-item" href="#" style="font-weight: 700; font-size: 1.3rem; color: var(--azul-profundo);">
+                <a class="navbar-item" href="#">
                     DP
                 </a>
                 <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarMenu">
@@ -32,7 +33,6 @@
                     <a class="navbar-item" href="#sobre-mi">Sobre mí</a>
                     <a class="navbar-item" href="#habilidades">Habilidades</a>
                     <a class="navbar-item" href="#proyectos">Proyectos</a>
-                    <a class="navbar-item" href="#experiencia">Experiencia</a>
                     <a class="navbar-item" href="#contacto">Contacto</a>
                 </div>
             </div>
@@ -44,390 +44,564 @@
         <div class="hero-body">
             <div class="container hero-content">
                 <div class="columns is-vcentered">
+
+                    <!-- Columna izquierda: texto -->
                     <div class="column is-6 has-text-centered-mobile">
-                        <h1 class="hero-title">¡Hola! Soy<br><span style="color: var(--turquesa);">Dary Pincay</span></h1>
+                        
+                        <h1 class="hero-title">
+                            ¡Hola! Soy<br>
+                            <span>Dary Pincay Pinta</span>
+                        </h1>
                         <p class="hero-subtitle">Ingeniero de Software</p>
                         <p class="hero-description">
-                            Profesional apasionado por el análisis de datos y desarrollo de soluciones tecnológicas. 
-                            Comprometido con la innovación, el aprendizaje continuo y la creación de software de calidad.
+                            Ingeniero pragmático y creador de soluciones tecnológicas.
+                            Comprometido en buscar e integrar la innovación, el aprendizaje continuo y la calidad.
+                            Asegurando la aplicación de mi ingenio y mis conocimientos más allá del software.
                         </p>
                         <button class="cta-button" onclick="document.getElementById('contacto').scrollIntoView({behavior: 'smooth'})">
                             Contáctame
                         </button>
                         <div class="social-links">
-                            <a href="https://github.com/darypincay" target="_blank"><i class="fab fa-github"></i></a>
-                            <a href="https://www.linkedin.com/in/dary-pincay-pinta-663a07394/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                            <a href="mailto:dpincayp89@gmail.com"><i class="fas fa-envelope"></i></a>
+                            <a href="https://github.com/ElIngeDary" target="_blank" title="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/dary-pincay-pinta-663a07394/" target="_blank" title="LinkedIn">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="mailto:dpincayp89@gmail.com" title="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
                         </div>
                     </div>
+
+                    <!-- Columna derecha: foto -->
                     <div class="column is-6 has-text-centered">
                         <div class="profile-image-container">
-                            <img src="img/fotoportafolio.png" alt="Dary Pincay" class="profile-image">
+                            <img src="img/FotoPerfilNueva.png" alt="Dary Pincay" class="profile-image">
+                            <span class="profile-tag">Dev · EC</span>
                         </div>
                     </div>
+
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Sobre Mi -->
+    <!-- SECCIONES -->
+
+    <!-- Seccion Sobre MI -->
     <section id="sobre-mi" class="about-section">
-        <div class="container">
-            <div class="has-text-centered">
-                <h2 class="section-title">Sobre mí</h2>
+        <div class="about-container">
+        
+            <div class="about-text">
+                <h3 class="about-title">// Perfil Profesional</h3>
+                <p>
+                    ¡Hola! Para mí, la ingeniería es el arte de resolver problemas complejos con análisis, elegancia y precisión. Por eso, cuando desarrollo software, imagino que estoy haciendo arte, no es hacer las cosas por hacer, primero visualizo que quiero crear, tomo esos elementos dispersos, los combino con la lógica y la creatividad, les doy un sentido y un porqué, de esta manera no solo creo soluciones que únicamente funcionen, sino que sea todo una experiencia agradable y gratificante.
+                </p>
+                <p>
+                    Disfruto muchísimo descubrir nuevas cosas, apreciar los detalles creativos y, sobre todo, conversar y conectar de verdad con las personas. Mi trayectoria se centra en entregar resultados excepcionales a través de la analítica, el desarrollo a medida y una obsesión sana por la eficacia operativa. 
+                </p>
             </div>
-            <div class="columns is-centered">
-                <div class="column is-10">
-                    <div class="about-card fade-in">
-                        <h3 class="title is-4" style="color: white; margin-bottom: 1.5rem;">
-                            <i class="fas fa-user-graduate" style="color: var(--turquesa); margin-right: 10px;"></i>
-                            Perfil Profesional
-                        </h3>
-                        <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
-                            Soy un profesional con sólida formación en Ingeniería de Software, graduado de la Universidad Estatal de Milagro (UNEMI). 
-                            Me caracterizo por mi pensamiento analítico, capacidad para resolver problemas complejos y adaptabilidad a nuevos entornos tecnológicos.
-                        </p>
-                        <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
-                            Mi enfoque se centra en el desarrollo de soluciones tecnológicas eficientes, la gestión de calidad del software y el análisis de datos. 
-                            Soy una persona responsable, organizada y orientada al trabajo en equipo, con un firme compromiso por el aprendizaje continuo.
-                        </p>
-                        <div class="columns is-mobile is-multiline" style="margin-top: 2rem;">
-                            <div class="column is-half-mobile is-one-third-tablet">
-                                <div style="text-align: center;">
-                                    <i class="fas fa-lightbulb" style="font-size: 2rem; color: var(--turquesa); margin-bottom: 0.5rem;"></i>
-                                    <p style="font-weight: 600;">Pensamiento Analítico</p>
-                                </div>
-                            </div>
-                            <div class="column is-half-mobile is-one-third-tablet">
-                                <div style="text-align: center;">
-                                    <i class="fas fa-puzzle-piece" style="font-size: 2rem; color: var(--turquesa); margin-bottom: 0.5rem;"></i>
-                                    <p style="font-weight: 600;">Resolución de Problemas</p>
-                                </div>
-                            </div>
-                            <div class="column is-half-mobile is-one-third-tablet">
-                                <div style="text-align: center;">
-                                    <i class="fas fa-users" style="font-size: 2rem; color: var(--turquesa); margin-bottom: 0.5rem;"></i>
-                                    <p style="font-weight: 600;">Trabajo en Equipo</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+
+            <div class="about-media">
+                <img src="img/Cube-Abstract.gif" alt="Cube-Abstract" class="about-gif">
             </div>
+
         </div>
     </section>
 
-    <!-- Habilidades -->
+    <!-- Seccion Skills -->
     <section id="habilidades" class="skills-section">
-        <div class="container">
-            <div class="has-text-centered">
-                <h2 class="section-title">Habilidades & Competencias</h2>
-            </div>
-            <div class="columns is-multiline">
-                <div class="column is-4-desktop is-6-tablet">
-                    <div class="skill-card fade-in">
-                        <div class="skill-icon"><i class="fas fa-handshake"></i></div>
-                        <h3 class="skill-name">Resolución de Conflictos</h3>
-                        <p class="skill-level">Nivel: 95%</p>
+        <div class="skills-hud-container">
+            <h2 class="skills-main-title">// HABILIDADES.exe</h2>
+            
+            <div class="skills-tree-grid">
+                
+                <!-- RAMA 1: DESARROLLO DE SOFTWARE & QA -->
+                <div class="skill-node-card">
+                    <div class="node-header">
+                        <span class="node-icon">⚡</span>
+                        <h3>DEV CORE</h3>
                     </div>
-                </div>
-                <div class="column is-4-desktop is-6-tablet">
-                    <div class="skill-card fade-in">
-                        <div class="skill-icon"><i class="fas fa-brain"></i></div>
-                        <h3 class="skill-name">Conocimiento Especializado</h3>
-                        <p class="skill-level">Nivel: 85%</p>
-                    </div>
-                </div>
-                <div class="column is-4-desktop is-6-tablet">
-                    <div class="skill-card fade-in">
-                        <div class="skill-icon"><i class="fas fa-balance-scale"></i></div>
-                        <h3 class="skill-name">Negociación</h3>
-                        <p class="skill-level">Nivel: 90%</p>
-                    </div>
-                </div>
-                <div class="column is-4-desktop is-6-tablet">
-                    <div class="skill-card fade-in">
-                        <div class="skill-icon"><i class="fas fa-comments"></i></div>
-                        <h3 class="skill-name">Comunicación Efectiva</h3>
-                        <p class="skill-level">Nivel: 90%</p>
-                    </div>
-                </div>
-                <div class="column is-4-desktop is-6-tablet">
-                    <div class="skill-card fade-in">
-                        <div class="skill-icon"><i class="fas fa-code"></i></div>
-                        <h3 class="skill-name">Python & Django</h3>
-                        <p class="skill-level">Desarrollo Backend</p>
-                    </div>
-                </div>
-                <div class="column is-4-desktop is-6-tablet">
-                    <div class="skill-card fade-in">
-                        <div class="skill-icon"><i class="fas fa-database"></i></div>
-                        <h3 class="skill-name">MySQL & Bases de Datos</h3>
-                        <p class="skill-level">Gestión de Datos</p>
-                    </div>
-                </div>
-            </div>
+                    <p class="node-subtitle">Backend robusto, lógica y entornos frontend dinámicos.</p>
+                    
+                    <div class="skills-list">
+                        <!-- Habilidad 1 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>C# / .NET</span>
+                                <span class="skill-pct">82%</span>
+                            </div>
+                            <!-- Modifica el inline-style --porcentaje para cambiar el progreso -->
+                            <div class="cyber-progress-bar" style="--porcentaje: 82%;"></div>
+                        </div>
+                        
+                        <!-- Habilidad 2 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Python / Flask / Django</span>
+                                <span class="skill-pct">94%</span>
+                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 90%;"></div>
+                        </div>
+                        
+                        <!-- Habilidad 3 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>JavaScript / React</span>
+                                <span class="skill-pct">82%</span>
+                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 82%;"></div>
+                        </div>
 
-            <!-- Idiomas -->
-            <div class="columns is-centered" style="margin-top: 4rem;">
-                <div class="column is-8">
-                    <div class="box" style="background: white; border-radius: 15px; padding: 2.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
-                        <h3 class="title is-4 has-text-centered" style="color: var(--azul-profundo); margin-bottom: 2rem;">
-                            <i class="fas fa-language" style="color: var(--turquesa); margin-right: 10px;"></i>
-                            Idiomas
-                        </h3>
-                        <div class="columns">
-                            <div class="column">
-                                <p style="font-size: 1.1rem; font-weight: 600; color: var(--azul-profundo); margin-bottom: 0.5rem;">
-                                    <i class="fas fa-circle" style="color: var(--coral); margin-right: 8px; font-size: 0.6rem;"></i>
-                                    Español
-                                </p>
-                                <p style="color: var(--azul-medio);">Nativo</p>
+                        <!-- Habilidad 4 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Bootstrap / Tailwind CSS</span>
+                                <span class="skill-pct">88%</span>
                             </div>
-                            <div class="column">
-                                <p style="font-size: 1.1rem; font-weight: 600; color: var(--azul-profundo); margin-bottom: 0.5rem;">
-                                    <i class="fas fa-circle" style="color: var(--turquesa); margin-right: 8px; font-size: 0.6rem;"></i>
-                                    Inglés
-                                </p>
-                                <p style="color: var(--azul-medio);">Nivel Intermedio (B1)</p>
-                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 88%;"></div>
                         </div>
                     </div>
+                </div>
+
+                <!-- RAMA 2: DATOS & BAJO NIVEL -->
+                <div class="skill-node-card">
+                    <div class="node-header">
+                        <span class="node-icon">💾</span>
+                        <h3>DATA & SYSTEM</h3>
+                    </div>
+                    <p class="node-subtitle">Bases de datos, flujos de BI, Modelos IA y administración de entornos operativos.</p>
+                    
+                    <div class="skills-list">
+                        <!-- Habilidad 4 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>SQL Server / MySQL / PostgreSQL</span>
+                                <span class="skill-pct">88%</span>
+                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 88%;"></div>
+                        </div>
+                        
+                        <!-- Habilidad 5 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Power BI / DAX / Power Query</span>
+                                <span class="skill-pct">75%</span>
+                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 75%;"></div>
+                        </div>
+
+                        <!-- Habilidad 6 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>TensorFlow / Deep Learning (CNN)</span>
+                                <span class="skill-pct">85%</span>
+                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 85%;"></div>
+                        </div>
+
+                         <!-- Habilidad 7 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Linux & Scripting</span>
+                                <span class="skill-pct">75%</span>
+                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 75%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- RAMA 3: DISEÑO, PRODUCTIVIDAD Y ARQUITECTURA -->
+                 <div class="skill-node-card">
+                    <div class="node-header">
+                        <span class="node-icon">🎨</span>
+                        <h3>DESIGN & PRODUCTIVITY</h3>
+                    </div>
+                    <p class="node-subtitle">Modelado de sistemas, diseño conceptual y herramientas de ecosistema corporativo.</p>
+                    
+                    <div class="skills-list">
+                        <!-- Habilidad 1 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Diseño UML & Arquitectura</span>
+                                <span class="skill-pct">92%</span>
+                            </div>
+                            <!-- Modifica el inline-style --porcentaje para cambiar el progreso -->
+                            <div class="cyber-progress-bar" style="--porcentaje: 92%;"></div>
+                        </div>
+                        
+                        <!-- Habilidad 2 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Microsoft Excel (Avanzado)</span>
+                                <span class="skill-pct">90%</span>
+                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 90%;"></div>
+                        </div>
+                        
+                        <!-- Habilidad 3 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Ecosistema Office 365</span>
+                                <span class="skill-pct">86%</span>
+                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 86%;"></div>
+                        </div>
+
+                        <!-- Habilidad 4 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Canva & Diseño Visual</span>
+                                <span class="skill-pct">90%</span>
+                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 90%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RAMA 4: GESTIÓN Y METODOLOGÍAS -->
+                 <div class="skill-node-card">
+                    <div class="node-header">
+                        <span class="node-icon">🛠️</span>
+                        <h3>DEVOPS & METHODOLOGIES</h3>
+                    </div>
+                    <p class="node-subtitle">Contenedores, control de versiones, aseguramiento de la calidad y metodologías de trabajo.</p>
+                    
+                    <div class="skills-list">
+                        <!-- Habilidad 1 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Git / GitHub</span>
+                                <span class="skill-pct">85%</span>
+                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 85%;"></div>
+                        </div>
+                        
+                        <!-- Habilidad 2 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Docker / Containerization</span>
+                                <span class="skill-pct">80%</span>
+                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 80%;"></div>
+                        </div>
+                        
+                        <!-- Habilidad 3 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>QA Testing & Calidad</span>
+                                <span class="skill-pct">80%</span>
+                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 80%;"></div>
+                        </div>
+
+                        <!-- Habilidad 4 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Metodologías Ágiles / Scrum / Kanban</span>
+                                <span class="skill-pct">83%</span>
+                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 83%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RAMA 5: HABILIDADES BLANDAS / INTERPERSONALES -->
+                 <div class="skill-node-card">
+                    <div class="node-header">
+                        <span class="node-icon">🧠</span>
+                        <h3>SOFT SKILLS</h3>
+                    </div>
+                    <p class="node-subtitle">Competencias humanas orientadas a la resolución de problemas y la cohesión de equipos.</p>
+                    
+                    <div class="skills-list">
+                        <!-- Habilidad 1 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Pensamiento Analítico</span>
+                                <span class="skill-pct">95%</span>
+                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 95%;"></div>
+                        </div>
+                        
+                        <!-- Habilidad 2 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Resolución de Conflictos Complejos</span>
+                                <span class="skill-pct">90%</span>
+                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 90%;"></div>
+                        </div>
+                        
+                        <!-- Habilidad 3 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Creatividad Aplicada & Arte</span>
+                                <span class="skill-pct">95%</span>
+                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 95%;"></div>
+                        </div>
+
+                        <!-- Habilidad 4 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Negociación & Comunicación efectiva</span>
+                                <span class="skill-pct">90%</span>
+                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 90%;"></div>
+                        </div>
+
+                        <!-- Habilidad 5 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Adaptabilidad</span>
+                                <span class="skill-pct">92%</span>
+                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 92%;"></div>
+                        </div>
+
+                        <!-- Habilidad 6 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Trabajo en Equipo (Sinergia)</span>
+                                <span class="skill-pct">90%</span>
+                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 90%;"></div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <!-- RAMA 6: IDIOMAS -->
+                <div class="skill-node-card">
+                    <div class="node-header">
+                        <span class="node-icon">🌐</span>
+                        <h3>GLOBAL COMMUNICATION</h3>
+                    </div>
+                    <p class="node-subtitle">Competencias lingüísticas para la colaboración internacional y acceso a documentación técnica global.</p>
+                    
+                    <div class="skills-list">
+                        <!-- Habilidad 1 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Español (Nativo)</span>
+                                <span class="skill-pct">100%</span>
+                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 100%;"></div>
+                        </div>
+                        
+                        <!-- Habilidad 2 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Inglés (B1 - Profesional)</span>
+                                <span class="skill-pct">75%</span>
+                            </div>
+                            <div class="cyber-progress-bar" style="--porcentaje: 75%;"></div>
+                        </div>
+                        
+                    </div>
+
+
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Proyectos -->
+
+    <!-- Seccion Projects -->
     <section id="proyectos" class="projects-section">
-        <div class="container">
-            <div class="has-text-centered">
-                <h2 class="section-title">Proyectos Destacados</h2>
-            </div>
-            <div class="columns is-multiline">
-                <div class="column is-4">
-                    <div class="project-card fade-in">
-                        <div class="project-header">
-                            <div class="project-icon"><i class="fas fa-chart-line"></i></div>
-                            <h3 class="project-title">Sistema de Gestión Financiera</h3>
-                        </div>
-                        <div class="project-body">
-                            <p style="color: var(--azul-medio); margin-bottom: 1rem;">
-                                Aplicación web para la gestión y control de ingresos y gastos con generación de reportes detallados.
-                            </p>
-                            <div class="project-tech">
-                                <span class="tech-tag">Python</span>
-                                <span class="tech-tag">Flask</span>
-                                <span class="tech-tag">SQL</span>
-                            </div>
-                        </div>
+        <div class="projects-hud-container">
+            <h2 class="projects-main-title">// DEPLOYED_PROJECTS</h2>
+            
+            <div class="projects-grid">
+                
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="project-status">[SUCCESS]</span>
+                        <h3>IA: Control de Calidad de Banano</h3>
+                    </div>
+                    <p class="project-description">
+                        Sistema inteligente para la clasificación y control de calidad de banano de exportación mediante Redes Neuronales Convolucionales (CNN). Se realizó un análisis comparativo profundo evaluando cuatro arquitecturas de vanguardia.
+                    </p>
+                    <div class="project-tech-stack">
+                        <span>TensorFlow</span>
+                        <span>Python</span>
+                        <span>Sklearn</span>
+                        <span>MobileNetV2</span>
+                        <span>EfficientNetB0</span>
+                        <span>ResNet50</span>
+                        <span>Xception</span>
                     </div>
                 </div>
-                <div class="column is-4">
-                    <div class="project-card fade-in">
-                        <div class="project-header">
-                            <div class="project-icon"><i class="fas fa-laptop"></i></div>
-                            <h3 class="project-title">Sistema de Reserva de Chromebooks</h3>
-                        </div>
-                        <div class="project-body">
-                            <p style="color: var(--azul-medio); margin-bottom: 1rem;">
-                                Sistema completo para el registro, préstamo y control de equipos tecnológicos institucionales.
-                            </p>
-                            <div class="project-tech">
-                                <span class="tech-tag">Django</span>
-                                <span class="tech-tag">MySQL</span>
-                                <span class="tech-tag">Bootstrap</span>
-                            </div>
-                        </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="project-status">[STABLE]</span>
+                        <h3>GI-Tracker: Manejador de Gastos</h3>
+                    </div>
+                    <p class="project-description">
+                        Aplicativo web interactivo enfocado en las finanzas personales, permitiendo registrar de manera eficiente y segura los ingresos y egresos diarios mediante flujos ligeros de persistencia.
+                    </p>
+                    <div class="project-tech-stack">
+                        <span>Flask</span>
+                        <span>Bulma CSS</span>
+                        <span>SQLite</span>
+                        <span>Python</span>
                     </div>
                 </div>
-                <div class="column is-4">
-                    <div class="project-card fade-in">
-                        <div class="project-header">
-                            <div class="project-icon"><i class="fas fa-brain"></i></div>
-                            <h3 class="project-title">Clasificación IA para Exportación</h3>
-                        </div>
-                        <div class="project-body">
-                            <p style="color: var(--azul-medio); margin-bottom: 1rem;">
-                                Modelo de Deep Learning con CNN para clasificación y control de calidad en exportación de banano.
-                            </p>
-                            <div class="project-tech">
-                                <span class="tech-tag">Python</span>
-                                <span class="tech-tag">TensorFlow</span>
-                                <span class="tech-tag">Google Colab</span>
-                            </div>
-                        </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="project-status">[LIVE]</span>
+                        <h3>Gestión de Reservas Chromebooks UNEMI</h3>
+                    </div>
+                    <p class="project-description">
+                        Solución digital robusta diseñada a medida para la comunidad docente de la Universidad Estatal de Milagro, optimizando el agendamiento y préstamo de equipos portátiles de manera síncrona.
+                    </p>
+                    <div class="project-tech-stack">
+                        <span>Python 3.11</span>
+                        <span>Django 5.2</span>
+                        <span>MySQL</span>
+                        <span>SQLParse</span>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
 
-    <!-- Experiencia -->
-    <section id="experiencia" class="experience-section">
-        <div class="container">
-            <div class="has-text-centered">
-                <h2 class="section-title">Experiencia & Formación</h2>
-            </div>
-            <div class="columns is-centered">
-                <div class="column is-10">
-                    <div class="timeline">
-                        <div class="timeline-item fade-in">
-                            <div class="timeline-card">
-                                <p class="timeline-date">2021 - 2025</p>
-                                <h3 class="timeline-title">Ingeniería de Software</h3>
-                                <p class="timeline-subtitle">Universidad Estatal de Milagro (UNEMI)</p>
-                                <p style="color: var(--azul-medio);">
-                                    Formación integral enfocada en eficiencia, gestión y calidad del software. 
-                                    Desarrollo de competencias en análisis de sistemas, programación y gestión de proyectos tecnológicos.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="timeline-item fade-in">
-                            <div class="timeline-card">
-                                <p class="timeline-date">2024</p>
-                                <h3 class="timeline-title">Prácticas Preprofesionales</h3>
-                                <p class="timeline-subtitle">Universidad Estatal de Milagro (UNEMI) - Soporte Técnico y Sistemas</p>
-                                <ul style="color: var(--azul-medio); margin-top: 1rem; padding-left: 1.5rem;">
-                                    <li>Gestión y registro del uso, préstamo y reservas de Chromebooks</li>
-                                    <li>Documentación de procesos de mantenimiento y control de equipos</li>
-                                    <li>Atención a usuarios internos y resolución de incidencias técnicas</li>
-                                    <li>Trabajo colaborativo en proyectos de infraestructura tecnológica</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Contacto -->
-    <section id="contacto" class="contact-section">
-        <div class="container">
+    <!-- Seccion Contact Me -->
+     <section id="contacto" class="contact-section">
+            <div class="container contact-hud-container">
+            
             <div class="has-text-centered">
-                <h2 class="section-title">Contáctame</h2>
+                <h2 class="contact-main-title">// Contáctame.NET</h2>
             </div>
-            <div class="columns is-vcentered">
+            
+            <div class="columns is-vcentered custom-contact-grid">
+                
                 <div class="column is-6">
-                    <form class="contact-form">
+                    <div class="contact-media-frame">
+                        <img src="img/fondoCoding.jpg" alt="Cyberpunk Interface Terminals" class="contact-image">
+                        <div class="frame-glitch-text">SYS.LOC: 2.89_Ecuador</div>
+                    </div>
+                </div>
+                
+                <div class="column is-6 contact-panels-column">
+                    
+                    <form class="contact-form-card">
                         <div class="field">
-                            <label class="label" style="color: white;">Nombre completo</label>
+                            <label class="cyber-label">Nombre completo</label>
                             <div class="control">
-                                <input class="input" type="text" placeholder="Tu nombre" required>
+                                <input class="cyber-input" type="text" placeholder=">> Ingresa tu alias / nombre" required>
                             </div>
                         </div>
                         
                         <div class="field">
-                            <label class="label" style="color: white;">Email</label>
+                            <label class="cyber-label">Email</label>
                             <div class="control">
-                                <input class="input" type="email" placeholder="tu@email.com" required>
+                                <input class="cyber-input" type="email" placeholder=">> usuario@net-grid.com" required>
                             </div>
                         </div>
                         
                         <div class="field">
-                            <label class="label" style="color: white;">Asunto</label>
+                            <label class="cyber-label">Asunto</label>
                             <div class="control">
-                                <input class="input" type="text" placeholder="Asunto del mensaje" required>
+                                <input class="cyber-input" type="text" placeholder=">> Código de asunto" required>
                             </div>
                         </div>
                         
                         <div class="field">
-                            <label class="label" style="color: white;">Mensaje</label>
+                            <label class="cyber-label">Mensaje</label>
                             <div class="control">
-                                <textarea class="textarea" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                                <textarea class="cyber-textarea" rows="4" placeholder=">> Escribe la carga útil del mensaje aquí..." required></textarea>
                             </div>
                         </div>
                         
                         <div class="field">
                             <div class="control">
-                                <button type="submit" class="button is-fullwidth cta-button">
-                                    Enviar mensaje
+                                <button type="submit" class="cta-button is-fullwidth-btn">
+                                    Enviar Mensaje
                                 </button>
                             </div>
                         </div>
                     </form>
-                </div>
-                
-                <div class="column is-6">
-                    <div class="contact-info">
-                        <h3 style="font-size: 1.8rem; color: var(--azul-profundo); margin-bottom: 2rem; font-weight: 600;">
-                            Información de contacto
-                        </h3>
+
+                    <div class="contact-info-glass-card">
+                        <h3 class="info-card-title">NEXUS_CHANNELS</h3>
                         
-                        <div class="contact-item">
-                            <div class="contact-icon">
-                                <i class="fas fa-envelope"></i>
+                        <div class="contact-info-grid">
+                            <div class="contact-item-hud">
+                                <span class="hud-icon">✉</span>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p>dpincayp89@gmail.com</p>
+                                </div>
                             </div>
-                            <div>
-                                <h4 style="font-weight: 600; color: var(--azul-profundo); margin-bottom: 0.3rem;">Email</h4>
-                                <p style="color: var(--azul-medio);">dpincayp89@gmail.com</p>
+                            
+                            <div class="contact-item-hud">
+                                <span class="hud-icon">🌐</span>
+                                <div>
+                                    <h4>LinkedIn</h4>
+                                    <a href="https://www.linkedin.com/in/dary-pincay-pinta-663a07394/" target="_blank">Dary Pincay Pinta</a>
+                                </div>
                             </div>
-                        </div>
-                        
-                        <div class="contact-item">
-                            <div class="contact-icon">
-                                <i class="fab fa-linkedin"></i>
+                            
+                            <div class="contact-item-hud">
+                                <span class="hud-icon">🖧</span>
+                                <div>
+                                    <h4>GitHub</h4>
+                                    <a href="https://github.com/ElIngeDary" target="_blank">@ElIngeDary</a>
+                                </div>
                             </div>
-                            <div>
-                                <h4 style="font-weight: 600; color: var(--azul-profundo); margin-bottom: 0.3rem;">LinkedIn</h4>
-                                <a href="https://www.linkedin.com/in/dary-pincay-pinta-663a07394/" target="_blank" 
-                                style="color: var(--azul-medio); text-decoration: none;">
-                                    Dary Pincay Pinta
-                                </a>
-                            </div>
-                        </div>
-                        
-                        <div class="contact-item">
-                            <div class="contact-icon">
-                                <i class="fab fa-github"></i>
-                            </div>
-                            <div>
-                                <h4 style="font-weight: 600; color: var(--azul-profundo); margin-bottom: 0.3rem;">GitHub</h4>
-                                <a href="https://github.com/darypincay" target="_blank" 
-                                style="color: var(--azul-medio); text-decoration: none;">
-                                    @darypincay
-                                </a>
-                            </div>
-                        </div>
-                        
-                        <div class="contact-item">
-                            <div class="contact-icon">
-                                <i class="fas fa-map-marker-alt"></i>
-                            </div>
-                            <div>
-                                <h4 style="font-weight: 600; color: var(--azul-profundo); margin-bottom: 0.3rem;">Ubicación</h4>
-                                <p style="color: var(--azul-medio);">Guayaquil, Ecuador</p>
+                            
+                            <div class="contact-item-hud">
+                                <span class="hud-icon">📍</span>
+                                <div>
+                                    <h4>Ubicación</h4>
+                                    <p>Guayaquil, Ecuador</p>
+                                </div>
                             </div>
                         </div>
                     </div>
+
                 </div>
             </div>
         </div>
-    </section>
-    
-    <!-- Script (Javascript) -->
-     <script src="script.js"></script>
+     </section>
+
 
     <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="columns is-vcentered">
-                <div class="column is-12 has-text-centered">
-                    <p style="font-size: 1.1rem; margin-bottom: 1rem;">
-                        <strong style="color: var(--turquesa);">Dary Pincay</strong> - Ingeniero de Software
+    <footer class="cyber-footer">
+        <div class="container footer-hud-container">
+            <div class="footer-content-wrapper">
+                
+                <div class="footer-badge-zone">
+                    <img src="img/Gif_LetreroNeon.gif" alt="Tokyo Ramen Cyber Neon" class="footer-neon-gif">
+                </div>
+                
+                <div class="footer-terminal-logs">
+                    <p class="footer-signature">
+                        <span class="cyber-bracket">[</span>
+                        <strong class="footer-name">Dary Pincay</strong>
+                        <span class="cyber-bracket">]</span> 
+                        <span class="footer-role">// SOFTWARE_ENGINEER_CORE</span>
                     </p>
-                    <div class="social-links" style="margin-bottom: 1rem;">
-                        <a href="https://github.com/darypincay" target="_blank"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/dary-pincay-pinta-663a07394/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                        <a href="mailto:dpincayp89@gmail.com"><i class="fas fa-envelope"></i></a>
-                    </div>
-                    <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem;">
-                        © 2025 Todos los derechos reservados.
+                    <p class="footer-copyright">
+                        STATUS: SECURE // © 2026_ALL_RIGHTS_RESERVED.TRM
                     </p>
                 </div>
+
             </div>
         </div>
     </footer>
+
+
+    <!-- Script (Javascript) -->
+    <script src="script.js"></script>
+
 </body>
 </html>
